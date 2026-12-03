@@ -1,0 +1,162 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
+description: COLUMNS=200 ccusage junie daily --offline --json --mode calculate
+---
+exit: 0
+--- stdout ---
+{
+  "daily": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 0,
+      "date": "2025-12-27",
+      "inputTokens": 100,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0006,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 50,
+      "totalCost": 0.0006,
+      "totalTokens": 150
+    },
+    {
+      "cacheCreationTokens": 300,
+      "cacheReadTokens": 4000,
+      "date": "2025-12-30",
+      "inputTokens": 2300,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 300,
+          "cacheReadTokens": 4000,
+          "cost": 0.005325,
+          "inputTokens": 800,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 40
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0036,
+          "inputTokens": 1000,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.00023199999999999997,
+          "inputTokens": 500,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 20
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-2025-04-14",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 260,
+      "totalCost": 0.009157,
+      "totalTokens": 6860
+    },
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 2500,
+      "date": "2025-12-31",
+      "inputTokens": 700,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00385,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 150,
+      "totalCost": 0.00385,
+      "totalTokens": 3350
+    },
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 3000,
+      "date": "2026-01-01",
+      "inputTokens": 900,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006999999999999999,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1"
+      ],
+      "outputTokens": 170,
+      "totalCost": 0.0006999999999999999,
+      "totalTokens": 4070
+    },
+    {
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 7000,
+      "date": "2026-01-02",
+      "inputTokens": 900,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 7000,
+          "cost": 0.01155,
+          "inputTokens": 900,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 400
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 400,
+      "totalCost": 0.01155,
+      "totalTokens": 8500
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 500,
+    "cacheReadTokens": 16500,
+    "inputTokens": 4900,
+    "outputTokens": 1030,
+    "totalCost": 0.025856999999999998,
+    "totalTokens": 22930,
+    "unpricedModels": [
+      "junie-mystery-1"
+    ]
+  }
+}
+
+--- stderr ---

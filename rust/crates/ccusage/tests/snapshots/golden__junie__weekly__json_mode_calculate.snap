@@ -1,0 +1,96 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
+description: COLUMNS=200 ccusage junie weekly --offline --json --mode calculate
+---
+exit: 0
+--- stdout ---
+{
+  "totals": {
+    "cacheCreationTokens": 500,
+    "cacheReadTokens": 16500,
+    "inputTokens": 4900,
+    "outputTokens": 1030,
+    "totalCost": 0.025857,
+    "totalTokens": 22930,
+    "unpricedModels": [
+      "junie-mystery-1"
+    ]
+  },
+  "weekly": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 0,
+      "inputTokens": 100,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0006,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 50,
+      "totalCost": 0.0006,
+      "totalTokens": 150,
+      "week": "2025-12-22"
+    },
+    {
+      "cacheCreationTokens": 500,
+      "cacheReadTokens": 16500,
+      "inputTokens": 4800,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 500,
+          "cacheReadTokens": 11000,
+          "cost": 0.016875,
+          "inputTokens": 1700,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 440
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00745,
+          "inputTokens": 1700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 350
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0009319999999999999,
+          "inputTokens": 1100,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 120
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-2025-04-14",
+        "claude-sonnet-4-20250514",
+        "junie-mystery-1"
+      ],
+      "outputTokens": 980,
+      "totalCost": 0.025257,
+      "totalTokens": 22780,
+      "week": "2025-12-29"
+    }
+  ]
+}
+
+--- stderr ---

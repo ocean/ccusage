@@ -265,6 +265,7 @@ fn generated_schema_keeps_legacy_root_definition_shape() {
             "goose",
             "grok",
             "hermes",
+            "junie",
             "kilo",
             "kimi",
             "opencode",

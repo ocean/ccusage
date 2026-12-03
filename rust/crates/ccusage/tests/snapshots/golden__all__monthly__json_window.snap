@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
 description: COLUMNS=200 ccusage monthly --offline --json --since 20251231 --until 20260101
 ---
 exit: 0
@@ -9,8 +10,8 @@ exit: 0
     {
       "agent": "all",
       "cacheCreationTokens": 6111,
-      "cacheReadTokens": 186366,
-      "inputTokens": 65734,
+      "cacheReadTokens": 188866,
+      "inputTokens": 66434,
       "metadata": {
         "agents": [
           "amp",
@@ -26,6 +27,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -254,6 +256,15 @@ exit: 0
           "outputTokens": 120
         },
         {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00265,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150,
+          "storedCost": 0.00265
+        },
+        {
           "cacheCreationTokens": 1200,
           "cacheReadTokens": 24000,
           "cost": 0.0024951599999999997,
@@ -400,6 +411,7 @@ exit: 0
         "gemini-3-pro",
         "gemini-3.5-flash-high",
         "gemini-mystery-1",
+        "gpt-4.1-2025-04-14",
         "gpt-5",
         "gpt-5-codex",
         "gpt-5.2-codex",
@@ -416,16 +428,16 @@ exit: 0
         "qwen3-coder-plus",
         "unknown"
       ],
-      "outputTokens": 18304,
+      "outputTokens": 18454,
       "period": "2025-12",
-      "totalCost": 11.651366184999999,
-      "totalTokens": 278718
+      "totalCost": 11.654016184999998,
+      "totalTokens": 282068
     },
     {
       "agent": "all",
       "cacheCreationTokens": 2890,
-      "cacheReadTokens": 482428,
-      "inputTokens": 1004815,
+      "cacheReadTokens": 485428,
+      "inputTokens": 1005715,
       "metadata": {
         "agents": [
           "amp",
@@ -441,6 +453,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -688,6 +701,15 @@ exit: 0
         },
         {
           "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100,
+          "storedCost": 0.0006
+        },
+        {
+          "cacheCreationTokens": 0,
           "cacheReadTokens": 600,
           "cost": 0.000325,
           "inputTokens": 0,
@@ -871,6 +893,15 @@ exit: 0
           "cost": 0.0,
           "inputTokens": 300,
           "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "missingPricing": true,
           "modelName": "kimi-mystery-1",
           "outputTokens": 70
         },
@@ -950,6 +981,7 @@ exit: 0
         "gemini-mystery-1",
         "glm-5.3",
         "goose-mystery-1",
+        "gpt-4.1-mini-2025-04-14",
         "gpt-5",
         "gpt-5-codex",
         "gpt-5.5",
@@ -960,6 +992,7 @@ exit: 0
         "grok-mystery-1",
         "grok-unknown",
         "hermes-mystery-1",
+        "junie-mystery-1",
         "kilo-mystery-1",
         "kimi-for-coding",
         "kimi-k2-thinking",
@@ -972,19 +1005,19 @@ exit: 0
         "unknown",
         "zcode-mystery-1"
       ],
-      "outputTokens": 14793,
+      "outputTokens": 14963,
       "period": "2026-01",
-      "totalCost": 3.594967315,
-      "totalTokens": 1508705
+      "totalCost": 3.595567315,
+      "totalTokens": 1512775
     }
   ],
   "totals": {
     "cacheCreationTokens": 9001,
-    "cacheReadTokens": 668794,
-    "inputTokens": 1070549,
-    "outputTokens": 33097,
-    "totalCost": 15.246333499999999,
-    "totalTokens": 1787423,
+    "cacheReadTokens": 674294,
+    "inputTokens": 1072149,
+    "outputTokens": 33417,
+    "totalCost": 15.249583499999998,
+    "totalTokens": 1794843,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -1003,6 +1036,7 @@ exit: 0
       "grok-mystery-1",
       "grok-unknown",
       "hermes-mystery-1",
+      "junie-mystery-1",
       "kilo-mystery-1",
       "kimi-mystery-1",
       "mystery-model-9000",

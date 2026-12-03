@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
 description: COLUMNS=200 ccusage daily --offline --json --no-cost
 ---
 exit: 0
@@ -36,7 +37,7 @@ exit: 0
       "agent": "all",
       "cacheCreationTokens": 1264,
       "cacheReadTokens": 1093,
-      "inputTokens": 8483,
+      "inputTokens": 8583,
       "metadata": {
         "agents": [
           "amp",
@@ -52,6 +53,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -104,6 +106,13 @@ exit: 0
           "inputTokens": 600,
           "modelName": "grok-4.5-build",
           "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
         },
         {
           "cacheCreationTokens": 30,
@@ -169,20 +178,21 @@ exit: 0
         "antigravity-model-77",
         "claude-opus-4-20250514",
         "claude-sonnet-4-20250514",
+        "gpt-4.1-2025-04-14",
         "gpt-5",
         "grok-4.5-build",
         "kimi-k2-thinking",
         "unknown"
       ],
-      "outputTokens": 1760,
+      "outputTokens": 1810,
       "period": "2025-12-27",
-      "totalTokens": 12630
+      "totalTokens": 12780
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 5850,
-      "cacheReadTokens": 108133,
-      "inputTokens": 55826,
+      "cacheCreationTokens": 6150,
+      "cacheReadTokens": 112133,
+      "inputTokens": 58126,
       "metadata": {
         "agents": [
           "amp",
@@ -198,6 +208,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -209,11 +220,11 @@ exit: 0
       },
       "modelBreakdowns": [
         {
-          "cacheCreationTokens": 2700,
-          "cacheReadTokens": 32900,
-          "inputTokens": 11101,
+          "cacheCreationTokens": 3000,
+          "cacheReadTokens": 36900,
+          "inputTokens": 11901,
           "modelName": "claude-sonnet-4-20250514",
-          "outputTokens": 2325
+          "outputTokens": 2365
         },
         {
           "cacheCreationTokens": 600,
@@ -335,6 +346,13 @@ exit: 0
         },
         {
           "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 1000,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
           "cacheReadTokens": 14000,
           "inputTokens": 3000,
           "modelName": "kimi-for-coding",
@@ -391,6 +409,13 @@ exit: 0
         },
         {
           "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 500,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 20
+        },
+        {
+          "cacheCreationTokens": 0,
           "cacheReadTokens": 33,
           "inputTokens": 0,
           "missingPricing": true,
@@ -412,6 +437,8 @@ exit: 0
         "gemini-2.5-flash",
         "gemini-2.5-pro",
         "gemini-3-pro",
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1-mini-2025-04-14",
         "gpt-5",
         "gpt-5.5",
         "gpt-6.1-sol",
@@ -423,15 +450,15 @@ exit: 0
         "qwen3-coder-plus",
         "unknown"
       ],
-      "outputTokens": 10170,
+      "outputTokens": 10430,
       "period": "2025-12-30",
-      "totalTokens": 180409
+      "totalTokens": 187269
     },
     {
       "agent": "all",
       "cacheCreationTokens": 6111,
-      "cacheReadTokens": 186066,
-      "inputTokens": 65234,
+      "cacheReadTokens": 188566,
+      "inputTokens": 65934,
       "metadata": {
         "agents": [
           "amp",
@@ -447,6 +474,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -641,6 +669,13 @@ exit: 0
           "outputTokens": 120
         },
         {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150
+        },
+        {
           "cacheCreationTokens": 1200,
           "cacheReadTokens": 24000,
           "inputTokens": 2850,
@@ -772,6 +807,7 @@ exit: 0
         "gemini-3-pro",
         "gemini-3.5-flash-high",
         "gemini-mystery-1",
+        "gpt-4.1-2025-04-14",
         "gpt-5",
         "gpt-5-codex",
         "gpt-5.2-codex",
@@ -788,15 +824,15 @@ exit: 0
         "qwen3-coder-plus",
         "unknown"
       ],
-      "outputTokens": 18184,
+      "outputTokens": 18334,
       "period": "2025-12-31",
-      "totalTokens": 277798
+      "totalTokens": 281148
     },
     {
       "agent": "all",
       "cacheCreationTokens": 2890,
-      "cacheReadTokens": 482428,
-      "inputTokens": 1004815,
+      "cacheReadTokens": 485428,
+      "inputTokens": 1005715,
       "metadata": {
         "agents": [
           "amp",
@@ -812,6 +848,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -1028,6 +1065,13 @@ exit: 0
         },
         {
           "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100
+        },
+        {
+          "cacheCreationTokens": 0,
           "cacheReadTokens": 600,
           "inputTokens": 0,
           "modelName": "grok-4.3-build",
@@ -1189,6 +1233,14 @@ exit: 0
           "cacheReadTokens": 0,
           "inputTokens": 300,
           "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 300,
+          "missingPricing": true,
           "modelName": "kimi-mystery-1",
           "outputTokens": 70
         },
@@ -1263,6 +1315,7 @@ exit: 0
         "gemini-mystery-1",
         "glm-5.3",
         "goose-mystery-1",
+        "gpt-4.1-mini-2025-04-14",
         "gpt-5",
         "gpt-5-codex",
         "gpt-5.5",
@@ -1273,6 +1326,7 @@ exit: 0
         "grok-mystery-1",
         "grok-unknown",
         "hermes-mystery-1",
+        "junie-mystery-1",
         "kilo-mystery-1",
         "kimi-for-coding",
         "kimi-k2-thinking",
@@ -1285,15 +1339,15 @@ exit: 0
         "unknown",
         "zcode-mystery-1"
       ],
-      "outputTokens": 14793,
+      "outputTokens": 14963,
       "period": "2026-01-01",
-      "totalTokens": 1508705
+      "totalTokens": 1512775
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 1650,
-      "cacheReadTokens": 528580,
-      "inputTokens": 126738,
+      "cacheCreationTokens": 1850,
+      "cacheReadTokens": 535580,
+      "inputTokens": 127638,
       "metadata": {
         "agents": [
           "amp",
@@ -1309,6 +1363,7 @@ exit: 0
           "goose",
           "grok",
           "hermes",
+          "junie",
           "kilo",
           "kimi",
           "openclaw",
@@ -1363,11 +1418,11 @@ exit: 0
           "outputTokens": 30
         },
         {
-          "cacheCreationTokens": 990,
-          "cacheReadTokens": 18760,
-          "inputTokens": 4200,
+          "cacheCreationTokens": 1190,
+          "cacheReadTokens": 25760,
+          "inputTokens": 5100,
           "modelName": "claude-sonnet-4-20250514",
-          "outputTokens": 1680
+          "outputTokens": 2080
         },
         {
           "cacheCreationTokens": 60,
@@ -1591,9 +1646,9 @@ exit: 0
         "openai/gpt-5",
         "unknown"
       ],
-      "outputTokens": 8978,
+      "outputTokens": 9378,
       "period": "2026-01-02",
-      "totalTokens": 668978
+      "totalTokens": 677478
     },
     {
       "agent": "all",
@@ -1623,11 +1678,11 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 17765,
-    "cacheReadTokens": 1308300,
-    "inputTokens": 1262107,
-    "outputTokens": 54392,
-    "totalTokens": 2652038,
+    "cacheCreationTokens": 18265,
+    "cacheReadTokens": 1324800,
+    "inputTokens": 1267007,
+    "outputTokens": 55422,
+    "totalTokens": 2674968,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -1649,6 +1704,7 @@ exit: 0
       "grok-mystery-1",
       "grok-unknown",
       "hermes-mystery-1",
+      "junie-mystery-1",
       "kilo-mystery-1",
       "kimi-mystery-1",
       "model_placeholder_m499",

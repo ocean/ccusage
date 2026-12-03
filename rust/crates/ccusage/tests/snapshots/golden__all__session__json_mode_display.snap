@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
 description: COLUMNS=200 ccusage session --offline --json --mode display
 ---
 exit: 0
@@ -1327,6 +1328,59 @@ exit: 0
       "totalTokens": 6220
     },
     {
+      "agent": "junie",
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 12500,
+      "inputTokens": 2500,
+      "metadata": {
+        "lastActivity": "2026-01-02T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 7000,
+          "cost": 0.0123,
+          "inputTokens": 900,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00265,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 720,
+      "period": "session-251231-153000-bbbb",
+      "totalCost": 0.01555,
+      "totalTokens": 15920
+    },
+    {
       "agent": "kilo",
       "cacheCreationTokens": 0,
       "cacheReadTokens": 0,
@@ -1403,6 +1457,50 @@ exit: 0
       "totalTokens": 150
     },
     {
+      "agent": "junie",
+      "cacheCreationTokens": 300,
+      "cacheReadTokens": 4000,
+      "inputTokens": 2300,
+      "metadata": {
+        "lastActivity": "2025-12-30T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 300,
+          "cacheReadTokens": 4000,
+          "cost": 0.005,
+          "inputTokens": 800,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 40
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0036,
+          "inputTokens": 1000,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.000232,
+          "inputTokens": 500,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 20
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-2025-04-14",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 260,
+      "period": "session-251230-095800-aaaa",
+      "totalCost": 0.008832,
+      "totalTokens": 6860
+    },
+    {
       "agent": "grok",
       "cacheCreationTokens": 750,
       "cacheReadTokens": 800,
@@ -1436,6 +1534,32 @@ exit: 0
       "period": "summary-session-beta",
       "totalCost": 0.004,
       "totalTokens": 2950
+    },
+    {
+      "agent": "junie",
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 0,
+      "inputTokens": 100,
+      "metadata": {
+        "lastActivity": "2025-12-27T22:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0006,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 50,
+      "period": "session-251227-220000-cccc",
+      "totalCost": 0.0006,
+      "totalTokens": 150
     },
     {
       "agent": "codex",
@@ -5508,12 +5632,12 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 17865,
-    "cacheReadTokens": 1309200,
-    "inputTokens": 1261732,
-    "outputTokens": 54394,
-    "totalCost": 24.12330000000001,
-    "totalTokens": 2652685
+    "cacheCreationTokens": 18365,
+    "cacheReadTokens": 1325700,
+    "inputTokens": 1266632,
+    "outputTokens": 55424,
+    "totalCost": 24.148282000000012,
+    "totalTokens": 2675615
   }
 }
 

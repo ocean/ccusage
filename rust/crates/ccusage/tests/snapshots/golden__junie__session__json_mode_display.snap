@@ -1,0 +1,141 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
+description: COLUMNS=200 ccusage junie session --offline --json --mode display
+---
+exit: 0
+--- stdout ---
+{
+  "sessions": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 0,
+      "firstActivity": "2025-12-27T22:00:00.000Z",
+      "inputTokens": 100,
+      "lastActivity": "2025-12-27T22:00:00.000Z",
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0006,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 50,
+      "projectPath": "Junie",
+      "sessionId": "session-251227-220000-cccc",
+      "totalCost": 0.0006,
+      "totalTokens": 150
+    },
+    {
+      "cacheCreationTokens": 300,
+      "cacheReadTokens": 4000,
+      "firstActivity": "2025-12-30T09:58:00.000Z",
+      "inputTokens": 2300,
+      "lastActivity": "2025-12-30T10:00:00.000Z",
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 300,
+          "cacheReadTokens": 4000,
+          "cost": 0.005,
+          "inputTokens": 800,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 40
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0036,
+          "inputTokens": 1000,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.000232,
+          "inputTokens": 500,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 20
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-2025-04-14",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 260,
+      "projectPath": "/work/alpha",
+      "sessionId": "session-251230-095800-aaaa",
+      "totalCost": 0.008832,
+      "totalTokens": 6860
+    },
+    {
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 12500,
+      "firstActivity": "2025-12-31T23:50:00.000Z",
+      "inputTokens": 2500,
+      "lastActivity": "2026-01-02T10:00:00.000Z",
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 7000,
+          "cost": 0.0123,
+          "inputTokens": 900,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00265,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 720,
+      "projectPath": "/work/bravo",
+      "sessionId": "session-251231-153000-bbbb",
+      "totalCost": 0.01555,
+      "totalTokens": 15920
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 500,
+    "cacheReadTokens": 16500,
+    "inputTokens": 4900,
+    "outputTokens": 1030,
+    "totalCost": 0.024981999999999997,
+    "totalTokens": 22930
+  }
+}
+
+--- stderr ---

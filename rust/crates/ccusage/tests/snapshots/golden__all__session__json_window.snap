@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
 description: COLUMNS=200 ccusage session --offline --json --since 20251231 --until 20260101
 ---
 exit: 0
@@ -1765,6 +1766,53 @@ exit: 0
       "totalTokens": 700
     },
     {
+      "agent": "junie",
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 5500,
+      "inputTokens": 1600,
+      "metadata": {
+        "lastActivity": "2026-01-01T12:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00265,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150,
+          "storedCost": 0.00265
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100,
+          "storedCost": 0.0006
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1"
+      ],
+      "outputTokens": 320,
+      "period": "session-251231-153000-bbbb",
+      "totalCost": 0.00325,
+      "totalTokens": 7420
+    },
+    {
       "agent": "codex",
       "cacheCreationTokens": 300,
       "cacheReadTokens": 540,
@@ -3120,11 +3168,11 @@ exit: 0
   ],
   "totals": {
     "cacheCreationTokens": 9001,
-    "cacheReadTokens": 568414,
-    "inputTokens": 871119,
-    "outputTokens": 31213,
-    "totalCost": 15.016174800000005,
-    "totalTokens": 1485779,
+    "cacheReadTokens": 573914,
+    "inputTokens": 872719,
+    "outputTokens": 31533,
+    "totalCost": 15.019424800000005,
+    "totalTokens": 1493199,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -3143,6 +3191,7 @@ exit: 0
       "grok-mystery-1",
       "grok-unknown",
       "hermes-mystery-1",
+      "junie-mystery-1",
       "kilo-mystery-1",
       "kimi-mystery-1",
       "mystery-model-9000",
