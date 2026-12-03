@@ -28,6 +28,7 @@ mod adapter {
     pub(crate) use ccusage_adapter_goose as goose;
     pub(crate) use ccusage_adapter_grok as grok;
     pub(crate) use ccusage_adapter_hermes as hermes;
+    pub(crate) use ccusage_adapter_junie as junie;
     pub(crate) use ccusage_adapter_kilo as kilo;
     pub(crate) use ccusage_adapter_kimi as kimi;
     pub(crate) use ccusage_adapter_openclaw as openclaw;
@@ -72,6 +73,7 @@ fn report_runner(agent: StandardAgent) -> fn(AgentCommandArgs) -> Result<()> {
         StandardAgent::ZCode => adapter::zcode::run,
         StandardAgent::Cline => adapter::cline::run,
         StandardAgent::Dsh => adapter::dsh::run,
+        StandardAgent::Junie => adapter::junie::run,
         StandardAgent::OpenCode => run_opencode,
     }
 }

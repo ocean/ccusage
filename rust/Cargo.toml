@@ -19,6 +19,7 @@ ccusage-adapter-common = { path = "adapters/common" }
 ccusage-adapter-copilot = { path = "adapters/copilot" }
 ccusage-adapter-droid = { path = "adapters/droid" }
 ccusage-adapter-dsh = { path = "adapters/dsh" }
+ccusage-adapter-junie = { path = "adapters/junie" }
 ccusage-adapter-gemini = { path = "adapters/gemini" }
 ccusage-adapter-goose = { path = "adapters/goose" }
 ccusage-adapter-grok = { path = "adapters/grok" }

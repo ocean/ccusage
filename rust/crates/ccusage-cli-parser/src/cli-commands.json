@@ -162,6 +162,10 @@
 			{
 				"name": "dsh",
 				"description": "Show DeepSeek Harness usage commands"
+			},
+			{
+				"name": "junie",
+				"description": "Show Junie usage commands"
 			}
 		]
 	},
@@ -990,6 +994,43 @@
 			"path": ["dsh", "session"],
 			"description": "Show DeepSeek Harness usage grouped by session",
 			"usage": "ccusage dsh session <OPTIONS>",
+			"options": "agent_options"
+		},
+		{
+			"path": ["junie"],
+			"description": "Usage reports for Junie.",
+			"usage": "ccusage junie <COMMANDS>",
+			"commands": [
+				{
+					"name": "daily",
+					"description": "Show Junie usage grouped by date"
+				},
+				{
+					"name": "monthly",
+					"description": "Show Junie usage grouped by month"
+				},
+				{
+					"name": "session",
+					"description": "Show Junie usage grouped by session"
+				}
+			]
+		},
+		{
+			"path": ["junie", "daily"],
+			"description": "Show Junie usage grouped by date",
+			"usage": "ccusage junie daily <OPTIONS>",
+			"options": "agent_period_options"
+		},
+		{
+			"path": ["junie", "monthly"],
+			"description": "Show Junie usage grouped by month",
+			"usage": "ccusage junie monthly <OPTIONS>",
+			"options": "agent_period_options"
+		},
+		{
+			"path": ["junie", "session"],
+			"description": "Show Junie usage grouped by session",
+			"usage": "ccusage junie session <OPTIONS>",
 			"options": "agent_options"
 		}
 	]

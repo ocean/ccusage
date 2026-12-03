@@ -15,6 +15,7 @@ ccusage-adapter-common.workspace = true
 ccusage-adapter-copilot.workspace = true
 ccusage-adapter-droid.workspace = true
 ccusage-adapter-dsh.workspace = true
+ccusage-adapter-junie.workspace = true
 ccusage-adapter-gemini.workspace = true
 ccusage-adapter-goose.workspace = true
 ccusage-adapter-grok.workspace = true
