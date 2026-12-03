@@ -1,0 +1,80 @@
+---
+source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
+description: COLUMNS=200 ccusage junie daily --offline --json --since 20251231 --until 20260101
+---
+exit: 0
+--- stdout ---
+{
+  "daily": [
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 2500,
+      "date": "2025-12-31",
+      "inputTokens": 700,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "cost": 0.00265,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150,
+          "storedCost": 0.00265
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 150,
+      "totalCost": 0.00265,
+      "totalTokens": 3350
+    },
+    {
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 3000,
+      "date": "2026-01-01",
+      "inputTokens": 900,
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "cost": 0.0006,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100,
+          "storedCost": 0.0006
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "cost": 0.0,
+          "inputTokens": 300,
+          "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1"
+      ],
+      "outputTokens": 170,
+      "totalCost": 0.0006,
+      "totalTokens": 4070
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 5500,
+    "inputTokens": 1600,
+    "outputTokens": 320,
+    "totalCost": 0.00325,
+    "totalTokens": 7420,
+    "unpricedModels": [
+      "junie-mystery-1"
+    ]
+  }
+}
+
+--- stderr ---

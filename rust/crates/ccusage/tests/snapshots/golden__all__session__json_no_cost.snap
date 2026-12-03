@@ -1,5 +1,6 @@
 ---
 source: crates/ccusage/tests/golden/mod.rs
+assertion_line: 331
 description: COLUMNS=200 ccusage session --offline --json --no-cost
 ---
 exit: 0
@@ -1720,6 +1721,55 @@ exit: 0
       "totalTokens": 990
     },
     {
+      "agent": "junie",
+      "cacheCreationTokens": 200,
+      "cacheReadTokens": 12500,
+      "inputTokens": 2500,
+      "metadata": {
+        "lastActivity": "2026-01-02T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 200,
+          "cacheReadTokens": 7000,
+          "inputTokens": 900,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 400
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 2500,
+          "inputTokens": 700,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 150
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3000,
+          "inputTokens": 600,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 100
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 300,
+          "missingPricing": true,
+          "modelName": "junie-mystery-1",
+          "outputTokens": 70
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14",
+        "gpt-4.1-mini-2025-04-14",
+        "junie-mystery-1",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 720,
+      "period": "session-251231-153000-bbbb",
+      "totalTokens": 15920
+    },
+    {
       "agent": "zcode",
       "cacheCreationTokens": 130,
       "cacheReadTokens": 1000,
@@ -2167,6 +2217,46 @@ exit: 0
       "outputTokens": 824,
       "period": "sess-a",
       "totalTokens": 5599
+    },
+    {
+      "agent": "junie",
+      "cacheCreationTokens": 300,
+      "cacheReadTokens": 4000,
+      "inputTokens": 2300,
+      "metadata": {
+        "lastActivity": "2025-12-30T10:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 300,
+          "cacheReadTokens": 4000,
+          "inputTokens": 800,
+          "modelName": "claude-sonnet-4-20250514",
+          "outputTokens": 40
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 1000,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 200
+        },
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 500,
+          "modelName": "gpt-4.1-mini-2025-04-14",
+          "outputTokens": 20
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-mini-2025-04-14",
+        "gpt-4.1-2025-04-14",
+        "claude-sonnet-4-20250514"
+      ],
+      "outputTokens": 260,
+      "period": "session-251230-095800-aaaa",
+      "totalTokens": 6860
     },
     {
       "agent": "droid",
@@ -3641,6 +3731,30 @@ exit: 0
       "totalTokens": 490
     },
     {
+      "agent": "junie",
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 0,
+      "inputTokens": 100,
+      "metadata": {
+        "lastActivity": "2025-12-27T22:00:00.000Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 0,
+          "inputTokens": 100,
+          "modelName": "gpt-4.1-2025-04-14",
+          "outputTokens": 50
+        }
+      ],
+      "modelsUsed": [
+        "gpt-4.1-2025-04-14"
+      ],
+      "outputTokens": 50,
+      "period": "session-251227-220000-cccc",
+      "totalTokens": 150
+    },
+    {
       "agent": "hermes",
       "cacheCreationTokens": 20,
       "cacheReadTokens": 500,
@@ -5105,11 +5219,11 @@ exit: 0
     }
   ],
   "totals": {
-    "cacheCreationTokens": 17865,
-    "cacheReadTokens": 1309200,
-    "inputTokens": 1262732,
-    "outputTokens": 54494,
-    "totalTokens": 2653785,
+    "cacheCreationTokens": 18365,
+    "cacheReadTokens": 1325700,
+    "inputTokens": 1267632,
+    "outputTokens": 55524,
+    "totalTokens": 2676715,
     "unpricedModels": [
       "GLM-5.3",
       "[openclaw] openclaw-mystery-1",
@@ -5131,6 +5245,7 @@ exit: 0
       "grok-mystery-1",
       "grok-unknown",
       "hermes-mystery-1",
+      "junie-mystery-1",
       "kilo-mystery-1",
       "kimi-mystery-1",
       "model_placeholder_m499",

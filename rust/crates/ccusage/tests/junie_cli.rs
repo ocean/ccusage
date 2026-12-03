@@ -54,7 +54,9 @@ fn assert_totals(report: &serde_json::Value) {
     ] {
         assert_eq!(totals[key].as_u64(), Some(expected), "{key} totals");
     }
-    let cost = totals["totalCost"].as_f64().unwrap();
+    let cost = totals["totalCost"]
+        .as_f64()
+        .expect("totals should carry a numeric totalCost");
     assert!(
         (cost - 0.0128075).abs() < 1e-12,
         "recorded cost total: {cost}"

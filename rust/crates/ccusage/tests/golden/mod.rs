@@ -12,6 +12,7 @@ pub(crate) mod gemini;
 pub(crate) mod goose;
 pub(crate) mod grok;
 pub(crate) mod hermes;
+pub(crate) mod junie;
 pub(crate) mod kilo;
 pub(crate) mod kimi;
 pub(crate) mod openclaw;
