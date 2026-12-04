@@ -58,11 +58,11 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
         std::fs::write(path, contents).expect("failed to write Junie fixture file");
     };
 
+    // NOTE(2026-12-04, #2075): BRAVO's later index line wins, it bills GPT below list price, and it carries a torn line, a zero-token entry, an unpriced model and an escaped kind. CHARLIE is not indexed, so its undated event is skipped, and the dddd and eeee directories hold no direct `events.jsonl`.
     const ALPHA: &str = "session-251230-095800-aaaa";
     const BRAVO: &str = "session-251231-153000-bbbb";
     const CHARLIE: &str = "session-251227-220000-cccc";
 
-    // Junie appends a fresh index line as a session changes; the later line wins.
     write(
         "index.jsonl",
         &lines(&[
@@ -77,7 +77,6 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
         &format!("{ALPHA}/events.jsonl"),
         &lines(&[
             other_event("2025-12-30T09:58:10Z"),
-            // One call can bill several models; each entry is its own record.
             usage_event(
                 Some("2025-12-30T10:00:00Z"),
                 &[
@@ -85,7 +84,6 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
                     with_cost(&usage_entry(SONNET, 800, 40, 4000, 300), 0.005),
                 ],
             ),
-            // Builds before timestampMs fall back to the index createdAt.
             usage_event(
                 None,
                 &[with_cost(&usage_entry(MINI, 500, 20, 0, 0), 0.000232)],
@@ -96,12 +94,10 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
     write(
         &format!("{BRAVO}/events.jsonl"),
         &lines(&[
-            // Junie bills some models below list price, so auto and calculate modes differ.
             usage_event(
                 Some("2025-12-31T23:50:00Z"),
                 &[with_cost(&usage_entry(GPT, 700, 150, 2500, 0), 0.00265)],
             ),
-            // A torn line in the middle of the stream is counted, not silently dropped.
             r#"{"kind":"SessionA2uxEvent","event":{"agentEvent":{"kind":"LlmResponseMetadataEvent","modelUsage":[{"model":"gpt-4.1"#.to_string(),
             usage_event(
                 Some("2026-01-01T00:10:00Z"),
@@ -119,7 +115,6 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
         ]),
     );
 
-    // Not in the index: a legacy event has nothing to date it by, so it is skipped.
     write(
         &format!("{CHARLIE}/events.jsonl"),
         &lines(&[
@@ -134,7 +129,6 @@ pub(crate) fn seed(root: &Path) -> Vec<(&'static str, Vec<OsString>)> {
         ]),
     );
 
-    // Only direct `sessions/<id>/events.jsonl` files carry usage.
     write("session-260101-120000-dddd/transcript.md", "# Transcript\n");
     write(
         "session-260101-130000-eeee/nested/events.jsonl",

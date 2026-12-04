@@ -55,8 +55,7 @@ pub(crate) fn load_entries(cx: &LoadContext<'_>) -> Result<Vec<LoadedEntry>> {
     Ok(entries)
 }
 
-/// Reads each root's `sessions/index.jsonl` once. A missing index only costs
-/// project paths and legacy timestamps, so the events are still read.
+// NOTE(2026-12-04, #2075): A missing `sessions/index.jsonl` only costs project paths and legacy timestamps. The events are still read.
 fn load_session_indexes(
     files: &[EventsFile],
     diagnostics: &Diagnostics,
