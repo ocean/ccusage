@@ -55,9 +55,11 @@ ccusage counts only `LlmResponseMetadataEvent` events. Each entry in an event's 
 | `cacheCreateTokens` | Cache creation tokens |
 | `cost`              | Recorded cost         |
 
+`inputTokens` excludes the cache counters, so ccusage adds cache reads and writes on top of it. Junie's recorded costs match this split exactly.
+
 Requests are dated by the event's `timestampMs`. Older Junie builds wrote usage events without `timestampMs`; those requests are dated by the session's `createdAt` in `index.jsonl`, and skipped when the session has no index entry or its entry has no usable `createdAt`. Entries without a model, or with every token counter at zero, are skipped.
 
-`auto` uses Junie's recorded cost when present and calculates from token counts when it is missing. `display` uses recorded costs only, while `calculate` estimates cost from token counts using known pricing. A model without known pricing remains visible; when calculation is needed, ccusage shows a missing-pricing warning. In JSON output, those models are listed in `totals.unpricedModels` and their `modelBreakdowns` entries carry `"missingPricing": true`; see [Unpriced Models](/guide/json-output#unpriced-models).
+`auto` uses Junie's recorded cost when present and calculates from token counts when it is missing. `display` uses recorded costs only, while `calculate` estimates cost from token counts using known pricing. Junie's recorded costs for some models are below the list prices that `calculate` uses. For example, Junie 3893.6 recorded Gemini 3.7 Flash input at $0.40 per million tokens, while LiteLLM lists $0.75, so `calculate` reports more than `auto` or `display` for those models. A model without known pricing remains visible; when calculation is needed, ccusage shows a missing-pricing warning. In JSON output, those models are listed in `totals.unpricedModels` and their `modelBreakdowns` entries carry `"missingPricing": true`; see [Unpriced Models](/guide/json-output#unpriced-models).
 
 ## Environment Variables
 
