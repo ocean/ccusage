@@ -186,7 +186,7 @@ Override shared defaults for specific unified and source-focused reports using t
 
 ### Source-Specific Configuration
 
-Use data source namespaces to set defaults and report overrides. Supported namespaces are `claude`, `codex`, `opencode`, `amp`, `droid`, `codebuff`, `cline`, `hermes`, `pi`, `goose`, `openclaw`, `kilo`, `kimi`, `qwen`, `copilot`, `gemini`, `antigravity`, `grok`, `zcode`, and `dsh`.
+Use data source namespaces to set defaults and report overrides. Supported namespaces are `claude`, `codex`, `opencode`, `amp`, `droid`, `codebuff`, `cline`, `junie`, `hermes`, `pi`, `goose`, `openclaw`, `kilo`, `kimi`, `qwen`, `copilot`, `gemini`, `antigravity`, `grok`, `zcode`, and `dsh`.
 
 ```json
 {
@@ -296,6 +296,7 @@ ccusage opencode weekly
 ccusage droid daily
 ccusage codebuff daily
 ccusage cline daily
+ccusage junie daily
 ccusage pi daily
 ccusage openclaw daily
 ccusage kilo daily

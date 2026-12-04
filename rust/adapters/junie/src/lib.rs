@@ -9,6 +9,8 @@ mod parser;
 mod paths;
 #[cfg(test)]
 mod report;
+#[cfg(test)]
+mod smoke;
 
 pub struct Junie;
 

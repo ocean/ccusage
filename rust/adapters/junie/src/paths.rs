@@ -29,7 +29,7 @@ impl AsRef<Path> for EventsFile {
     }
 }
 
-fn roots() -> Vec<PathBuf> {
+pub(super) fn roots() -> Vec<PathBuf> {
     roots::resolve(RootsEnv::Single(JUNIE_HOME_ENV), || {
         crate::cli::home::home_dir()
             .map(|home| home.join(JUNIE_HOME_DIR_NAME))
