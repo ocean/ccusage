@@ -16,7 +16,6 @@ const SESSIONS_DIR_NAME: &str = "sessions";
 const INDEX_FILE_NAME: &str = "index.jsonl";
 const EVENTS_FILE_NAME: &str = "events.jsonl";
 
-/// One session's usage stream plus the `sessions/index.jsonl` that describes it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct EventsFile {
     pub(super) path: PathBuf,
@@ -39,12 +38,7 @@ fn roots() -> Vec<PathBuf> {
     })
 }
 
-/// Discovers `sessions/<session-id>/events.jsonl` files.
-///
-/// Only direct children of `sessions/` are sessions: an `events.jsonl` deeper
-/// in the tree belongs to some other run and must not be counted here.
-/// Entries are judged by `file_type()`/`symlink_metadata`, as the shared
-/// collectors do, so a symlink to another session is not counted twice.
+// NOTE(2026-12-04, #2075): Only direct children of `sessions/` are sessions, so a deeper `events.jsonl` is not counted. Entries are judged by `file_type()` and `symlink_metadata`, as the shared collectors do, so a symlink to another session is not counted twice.
 pub(super) fn discover_events_files(diagnostics: &Diagnostics) -> Vec<EventsFile> {
     let mut files = Vec::new();
     for root in roots() {

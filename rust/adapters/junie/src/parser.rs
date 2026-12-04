@@ -74,8 +74,7 @@ struct ModelUsage {
     cost: Option<f64>,
 }
 
-/// Reads `sessions/index.jsonl`; a later line for the same session wins
-/// because Junie appends updated metadata.
+// NOTE(2026-12-04, #2075): Junie appends a fresh `sessions/index.jsonl` line when a session changes. The later line for the same session wins.
 pub(super) fn read_session_index(
     path: &Path,
     diagnostics: &Diagnostics,
@@ -105,12 +104,7 @@ pub(super) fn read_session_index(
     Ok(index)
 }
 
-/// Reads one session's `events.jsonl` into one usage record per
-/// `modelUsage` entry.
-///
-/// Builds before `timestampMs` existed wrote usage events without a time, so
-/// those fall back to the session's `createdAt`; with neither, the record is
-/// skipped and counted rather than dated by a guess.
+// NOTE(2026-12-04, #2075): Builds before `timestampMs` existed wrote usage events without a time, so those fall back to the session's `createdAt`. A record with neither is skipped and counted rather than dated by a guess.
 pub(super) fn read_events(
     path: &Path,
     session_created_at: Option<TimestampMs>,
