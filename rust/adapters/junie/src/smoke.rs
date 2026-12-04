@@ -42,7 +42,7 @@ struct SummaryUsage {
     cache_create_tokens: u64,
 }
 
-// NOTE(2026-12-04, Junie 3893.6, #2075): Junie writes per-session model totals to `summary.json` alongside the per-call `events.jsonl`. Matching the loaded entries against those totals catches changes to the event layout, token fields or cost on a real Junie home.
+// NOTE(2026-12-04, #2075): Junie writes per-session model totals to `summary.json` alongside the per-call `events.jsonl`. Matching the loaded entries against those totals catches changes to the event layout, token fields or cost on a real Junie home.
 #[test]
 #[ignore = "requires a real Junie home with sessions/*/events.jsonl and summary.json"]
 fn smoke_real_junie_home_matches_session_summaries() {
