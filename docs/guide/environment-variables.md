@@ -4,7 +4,7 @@ ccusage reads environment variables for where each data source stores its logs, 
 
 ## Agent Data Directories
 
-ccusage detects supported data source files from conventional locations by default. Set these variables when your data lives somewhere else. Directory variables can be one directory or a comma-separated list of directories; `COPILOT_HOME`, `GROK_HOME`, and `GOOSE_PATH_ROOT` accept a single root, while `COPILOT_OTEL_FILE_EXPORTER_PATH` points at one explicit JSONL export file:
+ccusage detects supported data source files from conventional locations by default. Set these variables when your data lives somewhere else. Directory variables can be one directory or a comma-separated list of directories; `COPILOT_HOME`, `GROK_HOME`, `JUNIE_HOME`, and `GOOSE_PATH_ROOT` accept a single root, while `COPILOT_OTEL_FILE_EXPORTER_PATH` points at one explicit JSONL export file:
 
 | Variable                          | Agent            | Default                                                  |
 | --------------------------------- | ---------------- | -------------------------------------------------------- |
@@ -15,6 +15,7 @@ ccusage detects supported data source files from conventional locations by defau
 | `DROID_SESSIONS_DIR`              | Droid            | `~/.factory/sessions`                                    |
 | `CODEBUFF_DATA_DIR`               | Codebuff         | `~/.config/manicode`                                     |
 | `CLINE_DATA_DIR`                  | Cline            | `~/.cline` and supported editor `globalStorage` roots    |
+| `JUNIE_HOME`                      | Junie            | `~/.junie`                                               |
 | `HERMES_HOME`                     | Hermes Agent     | `~/.hermes`                                              |
 | `PI_AGENT_DIR`                    | pi-agent         | `~/.pi/agent/sessions`                                   |
 | `GOOSE_PATH_ROOT`                 | Goose            | Standard Goose data roots                                |
@@ -39,6 +40,7 @@ export AMP_DATA_DIR="/path/to/amp,/archive/amp"
 export DROID_SESSIONS_DIR="/path/to/factory/sessions,/archive/factory/sessions"
 export CODEBUFF_DATA_DIR="/path/to/manicode,/archive/manicode"
 export CLINE_DATA_DIR="/path/to/cline,/archive/cline"
+export JUNIE_HOME="/path/to/junie"
 export HERMES_HOME="/path/to/hermes,/archive/hermes"
 export PI_AGENT_DIR="/path/to/pi/sessions,/archive/pi/sessions"
 export GOOSE_PATH_ROOT="/path/to/goose"
@@ -161,7 +163,7 @@ The data directory variables replace a source's default locations; they do not i
 To see which environment variables are set:
 
 ```bash
-env | grep -E "CLAUDE|CODEX|OPENCODE|AMP|DROID|CODEBUFF|CLINE|HERMES|PI_AGENT|GOOSE|OPENCLAW|KILO|KIMI|QWEN|COPILOT|GEMINI|ANTIGRAVITY|GROK|ZCODE|DSH|LOG_LEVEL"
+env | grep -E "CLAUDE|CODEX|OPENCODE|AMP|DROID|CODEBUFF|CLINE|JUNIE|HERMES|PI_AGENT|GOOSE|OPENCLAW|KILO|KIMI|QWEN|COPILOT|GEMINI|ANTIGRAVITY|GROK|ZCODE|DSH|LOG_LEVEL"
 ```
 
 ## Related Documentation
