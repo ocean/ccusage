@@ -14269,7 +14269,6 @@
 									"additionalProperties": false,
 									"properties": {
 										"all": {
-											"default": false,
 											"description": "Accepted for compatibility; all detected supported agents are included by default.",
 											"markdownDescription": "Accepted for compatibility; all detected supported agents are included by default.",
 											"type": "boolean"
@@ -14443,7 +14442,6 @@
 									"additionalProperties": false,
 									"properties": {
 										"all": {
-											"default": false,
 											"description": "Accepted for compatibility; all detected supported agents are included by default.",
 											"markdownDescription": "Accepted for compatibility; all detected supported agents are included by default.",
 											"type": "boolean"
@@ -14617,7 +14615,6 @@
 									"additionalProperties": false,
 									"properties": {
 										"all": {
-											"default": false,
 											"description": "Accepted for compatibility; all detected supported agents are included by default.",
 											"markdownDescription": "Accepted for compatibility; all detected supported agents are included by default.",
 											"type": "boolean"
@@ -14697,7 +14694,7 @@
 											"type": "boolean"
 										},
 										"order": {
-											"default": "asc",
+											"default": "desc",
 											"description": "Sort order.",
 											"enum": ["desc", "asc"],
 											"markdownDescription": "Sort order.",
@@ -14791,7 +14788,6 @@
 									"additionalProperties": false,
 									"properties": {
 										"all": {
-											"default": false,
 											"description": "Accepted for compatibility; all detected supported agents are included by default.",
 											"markdownDescription": "Accepted for compatibility; all detected supported agents are included by default.",
 											"type": "boolean"
@@ -14983,7 +14979,6 @@
 							"additionalProperties": false,
 							"properties": {
 								"all": {
-									"default": false,
 									"description": "Accepted for compatibility; all detected supported agents are included by default.",
 									"markdownDescription": "Accepted for compatibility; all detected supported agents are included by default.",
 									"type": "boolean"
@@ -15063,10 +15058,9 @@
 									"type": "boolean"
 								},
 								"order": {
-									"default": "asc",
-									"description": "Sort order.",
+									"description": "Sort order. Defaults to `desc` (highest cost first) for session lists and `asc` (oldest first) for every other report.",
 									"enum": ["desc", "asc"],
-									"markdownDescription": "Sort order.",
+									"markdownDescription": "Sort order. Defaults to `desc` (highest cost first) for session lists and `asc` (oldest first) for every other report.",
 									"type": "string"
 								},
 								"pricingOverrides": {
@@ -15141,6 +15135,7 @@
 									"type": "boolean"
 								},
 								"startOfWeek": {
+									"default": "monday",
 									"description": "First day of week for weekly grouping.",
 									"enum": [
 										"sunday",
